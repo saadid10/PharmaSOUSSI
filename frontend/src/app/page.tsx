@@ -200,7 +200,7 @@ export default function Dashboard() {
                       contentStyle={{ backgroundColor: '#1e293b', border: 'none', borderRadius: '8px', color: '#fff' }}
                       itemStyle={{ color: '#2dd4bf' }}
                     />
-                    <Area type="monotone" dataKey="revenue" stroke="#2dd4bf" strokeWidth={4} fillOpacity={1} fill="url(#colorRevenue)" />
+                    <Area type="monotone" dataKey="revenue" stroke="#2dd4bf" strokeWidth={4} fillOpacity={1} fill="url(#colorRevenue)" isAnimationActive={false} />
                   </AreaChart>
                 </ResponsiveContainer>
               </div>
@@ -222,7 +222,7 @@ export default function Dashboard() {
                   <div className="text-center text-slate-500 mt-10">Stock optimal. Aucune alerte.</div>
                 ) : (
                   <div className="space-y-4">
-                    {lowStockItems.map(item => (
+                    {lowStockItems.slice(0, 30).map(item => (
                       <div key={item.id} className="flex items-center justify-between p-3 bg-slate-800/50 rounded-lg border border-slate-800">
                         <div className="flex items-center gap-3">
                           <div className={`p-2 rounded-full ${item.quantite === 0 ? 'bg-red-500/10 text-red-500' : 'bg-amber-500/10 text-amber-500'}`}>

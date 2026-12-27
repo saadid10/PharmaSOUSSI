@@ -212,7 +212,7 @@ export default function POS() {
           </div>
           
           <div className="flex-1 overflow-y-auto p-4 space-y-2">
-            {filteredInventory.map(drug => (
+            {filteredInventory.slice(0, 60).map(drug => (
               <div 
                 key={drug.id} 
                 onClick={() => addToCart(drug)}
